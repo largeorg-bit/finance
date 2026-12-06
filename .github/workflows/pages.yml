@@ -24,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Assemble presentation archive
-        run: cat presentation.zip.part* > presentation.zip
+        run: cat finance-upload.part*.txt | base64 -d > presentation.zip
       - name: Unpack presentation
         run: |
           mkdir site
