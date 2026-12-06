@@ -29,6 +29,10 @@ jobs:
         run: |
           mkdir site
           unzip -q presentation.zip -d site
+          cat > site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="ru"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=res/index.html"><title>Финансовая грамотность</title></head><body><p><a href="res/index.html">Открыть презентацию</a></p></body></html>
+          EOF
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
